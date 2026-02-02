@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tesst
+  labels:
+    app: tesst
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: tesst
+  template:
+    metadata:
+      labels:
+        app: tesst
+    spec:
+      containers:
+      - name: tesst-container
+        image: docker.io/priyammondal/baisc:latest
+        ports:
+        - containerPort: 8000
