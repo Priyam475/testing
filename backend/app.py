@@ -4,7 +4,7 @@ from flask_cors import CORS
 app = Flask(__name__)
 CORS(app) # Vital for Part 2 (Separate Instances)
 
-@app.route('/api/data')
+@app.route('/api')
 def get_data():
     return jsonify({"message": "Hello from Flask Backend!", "status": "Success"})
 
