@@ -1,0 +1,18 @@
+pipeline {
+    agent any
+    stages {
+        stage('Install Dependencies') {
+            steps {
+                // Creates a venv and installs requirements
+                sh 'python3 -m venv venv'
+                sh './venv/bin/pip install -r backend/requirements.txt'
+            }
+        }
+        stage('Deploy') {
+            steps {
+                // Restarts the process in PM2
+                sh 'pm2 restart flask-api || pm2 start "python3 backend/app.py" --name flask-api'
+            }
+        }
+    }
+}
